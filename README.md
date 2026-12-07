@@ -1,5 +1,7 @@
 # Reolink Cellular Cam to Blue Iris
 
+> **Abandoned (December 2026).** My Reolink Go Ranger PT died, so I no longer have a camera to run this with and won't be maintaining it. The code and instructions stay here as-is in case they help someone. The camera's teardown is at [reolink-go-ranger-pt-teardown](https://github.com/jerwah/reolink-go-ranger-pt-teardown).
+
 This repository provides a set of tools and instructions about how I got my Reolink Go Ranger Cellular Camera footage into Blue Iris for alerts, AI review, storage, and retrieval. Since the Reolink cellular camera does not support a typical "always-on" stream even with an unlimited-use SIM, this workaround was created because I REALLY like being able to review the footage in Blue Iris. There IS a delay of up to a minute or so, but in my particular use case, that is acceptable. If you need true real-time streaming, get a different camera. You'll always have the Reolink delay to recognize the motion, trigger, send the MP4 via FTPS, and THEN we need to detect it and sweep it into the RTSP stream for Blue Iris to be happy.
 
 The overall behavior in Blue Iris is that the camera shows a static image "Waiting for Reolink Camera Events." Once a Reolink file is detected, it is played into the stream, replacing the "Waiting for..." image, which is enough to trip Blue Iris alerts. You can then set up the processing in Blue Iris to your heart's content. After the video is played, it returns to the static "Waiting for Reolink Camera Events" until the next one. I strongly recommend setting Blue Iris to put a date/time overlay on the page so you can easily tell if the RTSP stream is active or not.
@@ -17,7 +19,6 @@ The overall behavior in Blue Iris is that the camera shows a static image "Waiti
     - [First Run Checklist](#first-run-checklist)
   - [Configuration](#configuration)
   - [Troubleshooting](#troubleshooting)
-  - [Contributing](#contributing)
   - [License](#license)
 
 ## Overview
@@ -185,10 +186,6 @@ The monitor is configured via an INI file.
 *   **Monitor script not running:**
     *   Check the logs for the monitor script: `journalctl -u reolink_monitor`.
     *   Make sure the camera clips are landing under your configured `base_path` using a `YYYY/MM/DD` folder tree.
-
-## Contributing
-
-Contributions are welcome! Please open an issue or submit a pull request.
 
 ## License
 
